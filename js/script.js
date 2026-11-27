@@ -23,3 +23,28 @@ const movieDB = {
     "Scott Pilgrim vs. the World",
   ],
 };
+
+const adv = document.querySelectorAll(".promo__adv img"),
+  genreName = document.querySelector(".promo__genre"),
+  moviePoster = document.querySelector(".promo__bg"),
+  movieList = document.querySelector(".promo__interactive-list");
+
+adv.forEach((item) => {
+  item.style.display = "none";
+});
+
+genreName.textContent = "Drama";
+
+moviePoster.style.backgroundImage = "url('../img/bg.jpg')";
+
+movieList.innerHTML = "";
+
+movieDB.movies.sort();
+
+movieDB.movies.forEach((item, i) => {
+  movieList.innerHTML += `
+        <li class="promo__interactive-item">${i + 1} ${item}
+            <div class="delete"></div>
+        </li>
+      `;
+});
